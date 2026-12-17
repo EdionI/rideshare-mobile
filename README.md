@@ -1,4 +1,4 @@
-# RideShare Mobile: Javët 1 deri 7
+# RideShare Mobile: Javët 1 deri 12
 
 Projekt mësimor për Programimi për Pajisje Mobile, AAB 2026/2027.
 
@@ -13,6 +13,12 @@ Projekt mësimor për Programimi për Pajisje Mobile, AAB 2026/2027.
 - Java 7: [java-07.md](java-07.md), kontrolli i MVP-së me rastin P7-592, sqarimi i simulimit para klikimit dhe tri prova me versionet Para/Pas. [Dorëzimi #854](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/854).
 
 Pamjet dhe rezultatet e provave gjenden te [provat/](provat/). Kontrollet teknike nuk janë notë.
+
+- [Java 8: vendtakimi](java-08.md)
+- [Java 9: preferimet](java-09.md)
+- [Java 10: kërkesat dhe sinkronizimi](java-10.md)
+- [Java 11: njoftimet](java-11.md)
+- [Java 12: pranimi dhe vendi i fundit](java-12.md)
 
 ## Si e nis aplikacionin
 
@@ -46,6 +52,8 @@ Në një databazë të re Neon, pasi të kesh vendosur DATABASE_URL në `.env.lo
 ```sh
 node --env-file=.env.local scripts/setup-db.mjs schema.sql
 node --env-file=.env.local scripts/setup-db.mjs schema-java05.sql
+node --env-file=.env.local scripts/setup-db.mjs schema-java09.sql
+node --env-file=.env.local scripts/setup-db.mjs schema-java10-12.sql
 ```
 
 Skema fillestare shton tri udhëtime fiktive. Në databazën ekzistuese këto hapa janë kryer. Mos e riekzekuto skemën fillestare mbi ndryshime që dëshiron t'i ruash.
@@ -55,13 +63,15 @@ Përdoruesi i ri hyn si udhetar. Vetëm administratori i laboratorit mund të p�
 ## Rrjedha e aplikacionit
 
 1. `/` lexon tri udhëtimet nga Neon. `/udhetimi/2` tregon detajet.
-2. `/udhetimi/2/kerkesa` është simulim në pritje. Nuk krijon rezervim real.
+2. `/udhetimi/2/kerkesa` lexon vendet dhe kërkesat nga serveri. Udhëtari dërgon kërkesë dhe shoferi pronar përgjigjet. Pranimi ruan statusin, konsumon një vend dhe krijon njoftimin.
 3. Udhëtimi pa vende dhe ID-të e panjohura kanë mesazhet përkatëse.
 4. `/panel` kërkon hyrje me GitHub. Serveri lejon ndryshimin e orës vetëm për shoferin që zotëron udhëtimin.
 5. `/api/udhetimet` kthen vetëm gjashtë fushat publike.
 6. Pas një vizite me lidhje, `/offline.html` lexon kopjen e ruajtur. Tregon burimin dhe kohën. Pas rikthimit të lidhjes përdor Rifresko listën.
 
 Kopja mund të jetë e vjetër. Paneli, hyrja dhe veprimet POST nuk ruhen nga service worker. Lexuesi offline nuk konfirmon ose ridërgon rezervime.
+
+Faqja `/java-08-test` përdor formularin e vendtakimit pa Neon dhe pa hyrje. Për të provuar API-të me të dhëna fiktive, nise aplikacionin në portën 3001 dhe ekzekuto `node --env-file=.env.local scripts/provo-kerkesat.mjs` nga `aplikacioni/`. Skripti krijon dhe pastron rreshtat e provës.
 
 ## Çfarë mbetet për studentin
 

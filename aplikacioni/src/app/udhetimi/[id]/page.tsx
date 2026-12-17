@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 import { GabimDatabaze } from "@/components/GabimDatabaze";
+import Vendtakimi from "@/components/Vendtakimi";
+import Preferimi from "@/components/Preferimi";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +24,11 @@ export default async function Detajet({ params }: { params: Promise<{ id: string
         <dl>
           <div><dt>Ora e nisjes</dt><dd>{udhetim.ora}</dd></div>
           <div><dt>Vendtakimi</dt><dd>{udhetim.vendtakimi}</dd></div>
-          <div><dt>Vende të lira</dt><dd>{udhetim.vende}</dd></div>
         </dl>
-        {udhetim.vende > 0 ? <Link className="action" href={`/udhetimi/${id}/kerkesa`}>Provo kërkesën (simulim) <span aria-hidden="true">→</span></Link> : <button className="action" type="button" disabled>Nuk ka vende të lira</button>}
+        <Link className="action" href={`/udhetimi/${id}/kerkesa`}>Hap kërkesat dhe vendet e lira</Link>
       </section>
-      <aside className="notice">Ky është udhëtim fiktiv. Kërkesa në hapin tjetër nuk dërgohet te një shofer dhe nuk rezervon vend.</aside>
+      <Vendtakimi />
+      <Preferimi key={id} id={id} />
     </main>
   );
 }

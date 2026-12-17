@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import Pwa from "@/components/Pwa";
+import Njoftimet from "@/components/Njoftimet";
 
 export const metadata: Metadata = {
   title: "RideShare · Udhëtimet për AAB",
-  description: "Projekt mësimor AAB me udhëtime fiktive dhe kërkesë të simuluar për vend.",
+  description: "Projekt mësimor AAB me udhëtime fiktive, kërkesa dhe njoftime.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -18,8 +19,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Link className="panel-link" href="/panel">Hyr / Paneli im</Link>
         </header>
         <Pwa />
+        <Njoftimet />
         {children}
-        <footer className="site-footer">Të dhëna fiktive · Pa rezervime reale · Projekt mësimor</footer>
+        <footer className="site-footer">Të dhëna fiktive · Projekt mësimor</footer>
       </body>
     </html>
   );
