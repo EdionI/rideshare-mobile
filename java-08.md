@@ -40,4 +40,10 @@ Për këtë javë, AI ndihmoi edhe me implementimin e kodit dhe hartimin e prova
 
 ## Prova me një hyrje të re
 
-U provua teksti me vetëm hapësira. `konfirmo` përdor `trim` dhe e lë Bibliotekën të pandryshuar. Prova në Chrome u ekzekutua nga asistenti me të dhëna të simuluara. Prova personale me kolegun mbetet për t’u bërë.
+- Hyrja që provova: Pas konfirmimit të Bibliotekës, fusha u plotësua me tri hapësira.
+- Parashikimi im para klikimit: Do të shfaqej gabim dhe Biblioteka do të mbetej e konfirmuar.
+- Çfarë pashë realisht: Në Chrome u shfaq gabimi i tekstit bosh dhe Biblioteka mbeti e konfirmuar.
+- Skedari dhe funksioni që e shpjegojnë: `aplikacioni/src/components/Vendtakimi.tsx`, funksioni `konfirmo`.
+- Çfarë kuptova ose korrigjova: `trim()` e kthen hyrjen me hapësira në tekst bosh. Funksioni kthehet para përditësimit të vendtakimit të konfirmuar.
+
+Prova në Chrome u ekzekutua nga asistenti. Prova personale me kolegun mbetet për t’u bërë.
