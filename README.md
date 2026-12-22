@@ -1,4 +1,4 @@
-# RideShare Mobile: Javët 1 deri 12
+# RideShare Mobile: Javët 1 deri 13
 
 Projekt mësimor për Programimi për Pajisje Mobile, AAB 2026/2027.
 
@@ -19,6 +19,7 @@ Pamjet dhe rezultatet e provave gjenden te [provat/](provat/). Kontrollet teknik
 - [Java 10: kërkesat dhe sinkronizimi](java-10.md)
 - [Java 11: njoftimet](java-11.md)
 - [Java 12: pranimi dhe vendi i fundit](java-12.md)
+- [Java 13: auditimi mobile dhe ngarkimi i listës](java-13.md)
 
 ## Si e nis aplikacionin
 

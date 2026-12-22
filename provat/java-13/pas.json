@@ -1,0 +1,143 @@
+[
+  {
+    "lighthouse": "13.7.0",
+    "browser": "Chrome/159.0.0.0",
+    "url": "http://127.0.0.1:3001/",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "disableStorageReset": false,
+    "warnings": [
+      "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+    ],
+    "performance": 1,
+    "lcpElement": "body > main#permbajtja > p.intro",
+    "observedLcpMs": 126,
+    "audits": {
+      "largest-contentful-paint": {
+        "value": 762.068,
+        "unit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "value": 762.068,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "server-response-time": {
+        "value": 55,
+        "unit": "millisecond"
+      }
+    }
+  },
+  {
+    "lighthouse": "13.7.0",
+    "browser": "Chrome/159.0.0.0",
+    "url": "http://127.0.0.1:3001/",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "disableStorageReset": false,
+    "warnings": [
+      "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+    ],
+    "performance": 1,
+    "lcpElement": "body > main#permbajtja > p.intro",
+    "observedLcpMs": 66,
+    "audits": {
+      "largest-contentful-paint": {
+        "value": 757.346,
+        "unit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "value": 757.346,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "server-response-time": {
+        "value": 6,
+        "unit": "millisecond"
+      }
+    }
+  },
+  {
+    "lighthouse": "13.7.0",
+    "browser": "Chrome/159.0.0.0",
+    "url": "http://127.0.0.1:3001/",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "disableStorageReset": false,
+    "warnings": [
+      "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+    ],
+    "performance": 1,
+    "lcpElement": "body > main#permbajtja > p.intro",
+    "observedLcpMs": 62,
+    "audits": {
+      "largest-contentful-paint": {
+        "value": 756.738,
+        "unit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "value": 756.738,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "server-response-time": {
+        "value": 6,
+        "unit": "millisecond"
+      }
+    }
+  }
+]
