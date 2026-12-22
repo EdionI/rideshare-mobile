@@ -72,7 +72,7 @@ Përdoruesi i ri hyn si udhetar. Vetëm administratori i laboratorit mund të p�
 
 Kopja mund të jetë e vjetër. Paneli, hyrja dhe veprimet POST nuk ruhen nga service worker. Lexuesi offline nuk konfirmon ose ridërgon rezervime.
 
-Faqja `/java-08-test` përdor formularin e vendtakimit pa Neon dhe pa hyrje. Për të provuar API-të me të dhëna fiktive, nise aplikacionin në portën 3001 dhe ekzekuto `node --env-file=.env.local scripts/provo-kerkesat.mjs` nga `aplikacioni/`. Skripti krijon dhe pastron rreshtat e provës.
+Faqja `/java-08-test` përdor formularin e vendtakimit pa Neon dhe pa hyrje. Për të provuar API-të me të dhëna fiktive, nise aplikacionin në portën 3001 dhe ekzekuto `npm test` nga `aplikacioni/` në një terminal tjetër. Provat përdorin Node.js 22 ose më të ri dhe databazën e laboratorit. Skripti krijon dhe pastron rreshtat e provës.
 
 ## Çfarë mbetet për studentin
 

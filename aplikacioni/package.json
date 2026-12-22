@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --env-file-if-exists=.env.local scripts/provo-kerkesat.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

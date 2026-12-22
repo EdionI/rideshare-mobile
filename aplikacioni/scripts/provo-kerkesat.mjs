@@ -57,7 +57,8 @@ try {
   assert.equal((await accept(null, idsOfRequests[0])).status, 401);
   assert.equal((await accept(other, idsOfRequests[0])).status, 403);
   assert.equal((await accept(driver, "gabim")).status, 400);
-  assert.equal((await (await call(state, driver)).json()).vende, 1);
+  assert.deepEqual(await (await call(state, driver)).json(), before);
+  console.log("Rasti 3: shoferi jopronar merr 403; kërkesat mbeten në pritje dhe vendi mbetet i lirë.");
 
   const results = await Promise.all(idsOfRequests.map(id => accept(driver, id)));
   assert.deepEqual(results.map(r => r.status).sort(), [200, 409]);
@@ -65,11 +66,18 @@ try {
   const winner = [a, b][winnerIndex];
   const loser = [b, a][winnerIndex];
   const winningId = idsOfRequests[winnerIndex];
+  const losingId = idsOfRequests[1 - winnerIndex];
   assert.equal((await accept(driver, winningId)).status, 200);
+  assert.equal((await accept(driver, losingId)).status, 409);
   const after = await (await call(state, driver)).json();
-  assert.equal(after.vende, 0);
-  assert.equal(after.kerkesat.filter(k => k.status === "accepted").length, 1);
-  assert.equal((await (await call(state, winner)).json()).vende, 0);
+  assert.equal(after.vende, 0, "Rasti 1: pranimi duhet të konsumojë vendin e lirë");
+  assert.equal(after.kerkesat.find(k => k.id === winningId)?.status, "accepted");
+  assert.equal(after.kerkesat.find(k => k.id === losingId)?.status, "pending");
+  const pamjaEUdhetarit = await (await call(state, winner)).json();
+  assert.equal(pamjaEUdhetarit.vende, 0);
+  assert.equal(pamjaEUdhetarit.kerkesat.find(k => k.id === winningId)?.status, "accepted");
+  console.log("Rasti 1: pronari merr 200; shoferi dhe udhëtari lexojnë pranim me 0 vende.");
+  console.log("Rasti 2: kërkesa tjetër merr 409, mbetet në pritje dhe vendet mbeten 0.");
   console.log("Java 12: 400/401/403 lënë gjendjen të paprekur; gara jep 200 + 409; përsëritja lë 0 vende.");
 
   const list = await (await call(notifications, winner)).json();
