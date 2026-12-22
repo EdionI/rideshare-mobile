@@ -29,6 +29,7 @@ h2 { line-height: 1.35; }
 .action:hover { background: #0b493a; }
 .action:disabled { background: #e8eae6; color: #59625b; cursor: not-allowed; }
 .notice { border-left: 3px solid #96b899; border-radius: 0 8px 8px 0; padding: 16px 20px; background: #eaf0e5; font-size: 13px; margin-top: 24px; }
+.list-loading { min-height: 60vh; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 28px; font-size: 14px; }
 .detail-panel, .status-panel { background: white; padding: 28px; border: 1px solid var(--line); border-radius: 16px; }
 dl { margin: 0 0 24px; }
